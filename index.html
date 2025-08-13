@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institut Mirembe - Option Latin-Philo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bordeaux: #8e2a2a;
+            --anthracite: #2c3e50;
+            --pierre: #f5f2e9;
+            --gold: #c5a880;
+            --light-gold: #e8d8bc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--pierre);
+            color: var(--anthracite);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: var(--bordeaux);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Page de connexion */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3') no-repeat center center/cover);
+            animation: fadeIn 1s ease;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: slideUp 0.8s ease;
+        }
+        
+        .login-logo {
+            margin-bottom: 30px;
+        }
+        
+        .login-logo h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .login-logo p {
+            color: var(--anthracite);
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--anthracite);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--bordeaux);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(142, 42, 42, 0.2);
+        }
+        
+        .btn {
+            background: var(--bordeaux);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            background: #6a1f1f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .switch-mode {
+            margin-top: 20px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .switch-mode a {
+            color: var(--bordeaux);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .switch-mode a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Site principal */
+        #main-site {
+            display: none;
+            animation: fadeIn 0.8s ease;
+            flex: 1;
+        }
+        
+        /* Animation de bienvenue */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+        
+        .welcome-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .welcome-content {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            max-width: 600px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.8s ease 0.3s;
+        }
+        
+        .welcome-overlay.active .welcome-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .welcome-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 5px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        .welcome-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .welcome-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+        
+        .welcome-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            text-align: justify;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--gold);
+            width: 0;
+            transition: width 3s ease;
+        }
+        
+        /* Header */
+        header {
+            background: var(--anthracite);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--gold);
+        }
+        
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: white;
+            margin: 0;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--light-gold);
+            margin: 0;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a:hover {
+            color: var(--gold);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3') no-repeat center center/cover);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .hero-quote {
+            font-style: italic;
+            font-size: 1.5rem;
+            margin: 40px 0;
+            color: var(--gold);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--bordeaux);
+        }
+        
+        /* Cours */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .courses-grid .course-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .course-card:nth-child(1) { transition-delay: 0.1s; }
+        .course-card:nth-child(2) { transition-delay: 0.2s; }
+        .course-card:nth-child(3) { transition-delay: 0.3s; }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .course-img {
+            height: 200px;
+            background: var(--anthracite);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .course-content {
+            padding: 20px;
+        }
+        
+        .course-content h3 {
+            margin-bottom: 15px;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* Témoignages */
+        .testimonials {
+            background: var(--anthracite);
+            color: white;
+        }
+        
+        .testimonials .section-title h2 {
+            color: var(--gold);
+        }
+        
+        .testimonials .section-title h2::after {
+            background: var(--gold);
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .testimonial-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 4px solid var(--gold);
+            overflow: hidden;
+            background: #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .testimonial-quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--gold);
+        }
+        
+        /* Galerie */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .gallery-grid .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .gallery-item:nth-child(1) { transition-delay: 0.1s; }
+        .gallery-item:nth-child(2) { transition-delay: 0.2s; }
+        .gallery-item:nth-child(3) { transition-delay: 0.3s; }
+        .gallery-item:nth-child(4) { transition-delay: 0.4s; }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+        
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            background: var(--anthracite);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+        
+        .contact-info h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item i {
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-right: 15px;
+            min-width: 30px;
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--anthracite);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--bordeaux);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(197, 168, 128, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(197, 168, 128, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 168, 128, 0); }
+        }
+        
+        /* Alertes */
+        .custom-alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: var(--anthracite);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 3000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            max-width: 350px;
+            border-left: 5px solid var(--bordeaux);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .custom-alert.show {
+            transform: translateX(0);
+        }
+        
+        .alert-icon {
+            font-size: 2rem;
+            color: var(--bordeaux);
+        }
+        
+        .alert-content h3 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .alert-content p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--anthracite);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .welcome-content h2 {
+                font-size: 2.5rem;
+            }
+            
+            .welcome-content p {
+                font-size: 1rem;
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .login-box {
+                padding: 30px 20px;
+            }
+            
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-quote {
+                font-size: 1.2rem;
+            }
+            
+            .welcome-content {
+                padding: 20px;
+            }
+            
+            .welcome-content h2 {
+                font-size: 2rem;
+            }
+            
+            .welcome-avatar {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page de connexion -->
+    <div id="login-page" class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <h1>Institut Mirembe</h1>
+                <p>Option Latin-Philo - Magheria, Lubero, Nord-Kivu</p>
+            </div>
+            <div id="login-form">
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur</label>
+                    <input type="text" id="username" placeholder="Entrez votre nom d'utilisateur">
+                </div>
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" placeholder="Entrez votre mot de passe">
+                </div>
+                <button class="btn" onclick="login()">Se connecter</button>
+                <div class="switch-mode">
+                    Pas encore de compte? <a onclick="showRegister()">Créer un compte</a>
+                </div>
+            </div>
+            
+            <div id="register-form" style="display: none;">
+                <div class="form-group">
+                    <label for="new-username">Nom d'utilisateur</label>
+                    <input type="text" id="new-username" placeholder="Choisissez un nom d'utilisateur">
+                </div>
+                <div class="form-group">
+                    <label for="new-password">Mot de passe</label>
+                    <input type="password" id="new-password" placeholder="Créez un mot de passe">
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirmer le mot de passe</label>
+                    <input type="password" id="confirm-password" placeholder="Confirmez votre mot de passe">
+                </div>
+                <div class="form-group">
+                    <label for="user-name">Votre nom complet</label>
+                    <input type="text" id="user-name" placeholder="Entrez votre nom complet">
+                </div>
+                <button class="btn" onclick="register()">Créer mon compte</button>
+                <div class="switch-mode">
+                    Déjà un compte? <a onclick="showLogin()">Se connecter</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Animation de bienvenue -->
+    <div id="welcome-overlay" class="welcome-overlay">
+        <div class="welcome-content">
+            <div class="welcome-avatar">
+                <img src="image/P.jpg" alt="Photo de profil" id="user-avatar">
+            </div>
+            <h2 id="welcome-text">Bienvenue, Administrateur!</h2>
+            <p id="welcome-message">
+                C'est un grand plaisir de vous accueillir sur la plateforme de l'Institut Mirembe. En tant qu'administrateur, vous avez un rôle essentiel dans la gestion de notre institution d'excellence. 
+                
+                Votre dévouement à l'option Latin-Philosophie contribue à perpétuer notre tradition académique et à former les esprits critiques de demain. 
+                
+                Nous vous remercions pour votre engagement constant et votre passion pour les humanités classiques. Votre leadership permet à notre institut de prospérer et d'offrir une éducation de qualité aux étudiants de Magheria et de toute la région du Nord-Kivu.
+            </p>
+            <div class="progress-bar">
+                <div class="progress" id="welcome-progress"></div>
+            </div>
+            <p>Chargement de votre espace personnel...</p>
+        </div>
+    </div>
+    
+    <!-- Alerte de bienvenue -->
+    <div id="welcome-alert" class="custom-alert">
+        <div class="alert-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="alert-content">
+            <h3>Connexion réussie!</h3>
+            <p id="alert-message">Bienvenue sur la plateforme de l'Institut Mirembe</p>
+        </div>
+    </div>
+    
+    <!-- Site principal -->
+    <div id="main-site">
+        <!-- Header -->
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Institut Mirembe</h1>
+                        <p>Latin-Philo | Magheria, Nord-Kivu</p>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul id="nav-menu">
+<!--                         <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#cours">Cours</a></li>
+                        <li><a href="#programme">Programme</a></li>
+                        <li><a href="#ressources">Ressources</a></li>
+                        <li><a href="#galerie">Galerie</a></li> -->
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        
+        <!-- Hero Section -->
+        <section class="hero" id="accueil">
+            <div class="container hero-content">
+                <h1>Option Latin-Philosophie</h1>
+                <p>L'excellence académique au cœur du Nord-Kivu</p>
+                <div class="hero-quote">
+                    "Non scholae sed vitae discimus" <br>
+                    Nous n'apprenons pas pour l'école, mais pour la vie
+                </div>
+                <a href="accueil.html" class="btn">Découvrez Plus</a>
+            </div>
+        </section>
+        
+        <!-- Cours Section -->
+        <section class="section" id="cours">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Nos Cours</h2>
+                    <p>Un programme complet pour maîtriser les humanités classiques</p>
+                </div>
+                
+                <div class="courses-grid">
+                    <!-- Cours 1 -->
+                    <div class="course-card">
+                        <div class="course-img" style="background: linear-gradient(rgba(142, 42, 42, 0.7), rgba(44, 62, 80, 0.7));">
+                            <i class="fas fa-scroll"></i>
+                        </div>
+                        <div class="course-content">
+                            <h3>Latin Classique</h3>
+                            <p>Étude approfondie de la langue latine, de sa grammaire et de ses textes fondateurs. Approche des auteurs classiques comme Cicéron, Virgile et Ovide.</p>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 4h/semaine</span>
+                                <span><i class="fas fa-user-graduate"></i> Tous niveaux</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cours 2 -->
+                    <div class="course-card">
+                        <div class="course-img" style="background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(142, 42, 42, 0.7));">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="course-content">
+                            <h3>Philosophie Antique</h3>
+                            <p>Exploration des grandes écoles de pensée philosophique de l'Antiquité, de Socrate aux stoïciens, en passant par Platon et Aristote.</p>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 3h/semaine</span>
+                                <span><i class="fas fa-user-graduate"></i> Niveau avancé</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cours 3 -->
+                    <div class="course-card">
+                        <div class="course-img" style="background: linear-gradient(rgba(197, 168, 128, 0.7), rgba(44, 62, 80, 0.7));">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <div class="course-content">
+                            <h3>Histoire Romaine</h3>
+                            <p>Analyse de la civilisation romaine, de sa fondation à la chute de l'Empire. Étude des institutions politiques, sociales et culturelles.</p>
+                            <div class="course-meta">
+                                <span><i class="far fa-clock"></i> 2h/semaine</span>
+                                <span><i class="fas fa-user-graduate"></i> Tous niveaux</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Programme Section -->
+        <section class="section" id="programme" style="background: #f9f7f2;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Notre Programme</h2>
+                    <p>Un parcours académique structuré pour l'excellence</p>
+                </div>
+                
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div style="background: white; padding: 30px; border-radius: 8px; box-shadow: var(--shadow);">
+                        <h3 style="margin-bottom: 20px; text-align: center;">Cycle de formation</h3>
+                        
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; flex-wrap: wrap;">
+                            <div style="text-align: center; flex: 1; padding: 0 15px; min-width: 200px; margin-bottom: 20px;">
+                                <div style="font-size: 2rem; color: var(--bordeaux); margin-bottom: 10px;">
+                                    <i class="fas fa-book-reader"></i>
+                                </div>
+                                <h4>Initiation</h4>
+                                <p>1ère année</p>
+                                <p>Bases de la langue latine et introduction à la philosophie</p>
+                            </div>
+                            
+                            <div style="text-align: center; flex: 1; padding: 0 15px; min-width: 200px; margin-bottom: 20px;">
+                                <div style="font-size: 2rem; color: var(--bordeaux); margin-bottom: 10px;">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <h4>Approfondissement</h4>
+                                <p>2ème année</p>
+                                <p>Textes classiques et philosophies hellénistiques</p>
+                            </div>
+                            
+                            <div style="text-align: center; flex: 1; padding: 0 15px; min-width: 200px; margin-bottom: 20px;">
+                                <div style="font-size: 2rem; color: var(--bordeaux); margin-bottom: 10px;">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <h4>Maîtrise</h4>
+                                <p>3ème année</p>
+                                <p>Spécialisation et recherche</p>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 30px;">
+                            <a href="#" class="btn">Télécharger le programme complet</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Témoignages Section -->
+        <section class="section testimonials" id="ressources">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Témoignages</h2>
+                    <p>Ce que disent nos anciens étudiants</p>
+                </div>
+                
+                <div class="testimonial-slider">
+                    <div class="testimonial">
+                        <div class="testimonial-img">
+                            <img src="image/pascaladmi.jpg" alt="pascal">
+                        </div>
+                        <p class="testimonial-quote">
+                            "L'option Latin-Philo à l'Institut Mirembe m'a ouvert les portes de la pensée critique. Les enseignants passionnés et le cadre stimulant ont fait de ces années une expérience inoubliable."
+                        </p>
+                        <p class="testimonial-author">Pascal Kasando, Diplômé 2022</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Galerie Section -->
+        <section class="section" id="galerie">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Galerie</h2>
+                    <p>Découvrez la vie à l'Institut Mirembe</p>
+                </div>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="image/M1.jpg" alt="Campus">
+                        <div class="overlay">
+                            <h4>Notre institut</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Bibliothèque">
+                        <div class="overlay">
+                            <h4>Bibliothèque</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cours">
+                        <div class="overlay">
+                            <h4>Salle de classe</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item">
+                        <img src="image/1745059338671.jpg" alt="Étudiants">
+                        <div class="overlay">
+                            <h4>Étudiants</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section class="section" id="contact" style="background: #f9f7f2;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact</h2>
+                    <p>Nous sommes à votre écoute</p>
+                </div>
+                
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Institut Mirembe</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Adresse</h4>
+                                <p>Village de Magheria, Territoire de Lubero<br>Province du Nord-Kivu, RDC</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Téléphone</h4>
+                                <p>+243 81 234 5678</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@institut-mirembe.cd</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Horaires</h4>
+                                <p>Lundi-Vendredi: 8h00-17h00<br>Samedi: 8h00-12h00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Envoyez-nous un message</h3>
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <input type="text" id="contact-name" placeholder="Votre nom" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="contact-email" placeholder="Votre email" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="contact-subject" placeholder="Sujet" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="contact-message" placeholder="Votre message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Envoyer le message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>Institut Mirembe</h3>
+                        <p>Centre d'excellence pour l'étude des humanités classiques au cœur du Nord-Kivu. Notre mission est de former des esprits critiques et créatifs.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Liens rapides</h3>
+                        <ul class="footer-links">
+                            <li><a href="accueil.html">Accueil</a></li>
+                            <li><a href="#cours">Cours</a></li>
+                            <li><a href="#programme">Programme</a></li>
+                            <li><a href="#ressources">Ressources</a></li>
+                            <li><a href="#galerie">Galerie</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Options</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Latin Classique</a></li>
+                            <li><a href="#">Philosophie Antique</a></li>
+                            <li><a href="#">Histoire Romaine</a></li>
+                            <li><a href="#">Rhétorique</a></li>
+                            <li><a href="#">Épigraphie Latine</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2025 Institut Mirembe. Tous droits réservés.</p>
+                    <p>Village de Magheria, Territoire de Lubero, Province du Nord-Kivu, RDC</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Base de données des utilisateurs (stockée dans localStorage)
+        function initDatabase() {
+            if (!localStorage.getItem('latin_users')) {
+                // Créer un compte admin par défaut
+                const adminUser = {
+                    username: "admin",
+                    password: "mirembe2025",
+                    name: "Administrateur",
+                    role: "admin"
+                };
+                localStorage.setItem('latin_users', JSON.stringify([adminUser]));
+            }
+        }
+        
+        // Fonction pour obtenir tous les utilisateurs
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('latin_users')) || [];
+        }
+        
+        // Fonction pour ajouter un utilisateur
+        function addUser(user) {
+            const users = getUsers();
+            users.push(user);
+            localStorage.setItem('latin_users', JSON.stringify(users));
+        }
+        
+        // Fonction pour trouver un utilisateur par nom d'utilisateur
+        function findUser(username) {
+            const users = getUsers();
+            return users.find(user => user.username === username);
+        }
+        
+        // Fonction pour afficher le formulaire d'inscription
+        function showRegister() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+        }
+        
+        // Fonction pour afficher le formulaire de connexion
+        function showLogin() {
+            document.getElementById('register-form').style.display = 'none';
+            document.getElementById('login-form').style.display = 'block';
+        }
+        
+        // Fonction d'inscription
+        function register() {
+            const username = document.getElementById('new-username').value;
+            const password = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const name = document.getElementById('user-name').value;
+            
+            if (!username || !password || !confirmPassword || !name) {
+                showAlert("Veuillez remplir tous les champs", "error");
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showAlert("Les mots de passe ne correspondent pas", "error");
+                return;
+            }
+            
+            // Vérifier si l'utilisateur existe déjà
+            if (findUser(username)) {
+                showAlert("Ce nom d'utilisateur est déjà pris", "error");
+                return;
+            }
+            
+            // Enregistrer l'utilisateur dans la base de données
+            const user = {
+                username: username,
+                password: password,
+                name: name,
+                role: "user"
+            };
+            
+            addUser(user);
+            showAlert("Compte créé avec succès! Vous pouvez maintenant vous connecter.", "success");
+            showLogin();
+        }
+        
+        // Fonction de connexion
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                showAlert("Veuillez remplir tous les champs", "error");
+                return;
+            }
+            
+            // Récupérer l'utilisateur depuis la base de données
+            const user = findUser(username);
+            
+            if (!user) {
+                showAlert("Nom d'utilisateur incorrect", "error");
+                return;
+            }
+            
+            if (user.password !== password) {
+                showAlert("Mot de passe incorrect", "error");
+                return;
+            }
+            
+            // Afficher l'alerte de connexion réussie
+            showAlert(`Connexion réussie! Bienvenue, ${user.name || user.username}`, "success");
+            
+            // Afficher l'animation de bienvenue après un court délai
+            setTimeout(() => {
+                showWelcomeAnimation(user);
+            }, 1000);
+        }
+        
+        // Fonction pour afficher l'animation de bienvenue
+        function showWelcomeAnimation(user) {
+            const welcomeOverlay = document.getElementById('welcome-overlay');
+            const welcomeText = document.getElementById('welcome-text');
+            const welcomeMessage = document.getElementById('welcome-message');
+            const progressBar = document.getElementById('welcome-progress');
+            
+            // Personnaliser le message de bienvenue
+            welcomeText.textContent = `Bienvenue, ${user.name || user.username}!`;
+            
+            // Cacher la page de connexion
+            document.getElementById('login-page').style.display = 'none';
+            
+            // Afficher l'animation
+            welcomeOverlay.classList.add('active');
+            
+            // Animer la barre de progression
+            progressBar.style.width = '100%';
+            
+            // Après 3 secondes, passer au site principal
+            setTimeout(() => {
+                welcomeOverlay.classList.remove('active');
+                document.getElementById('main-site').style.display = 'block';
+                
+                // Activer les animations de défilement
+                initScrollAnimations();
+                
+                // Enregistrer l'utilisateur connecté dans sessionStorage
+                sessionStorage.setItem('current_user', JSON.stringify(user));
+            }, 3000);
+        }
+        
+        // Fonction pour afficher une alerte personnalisée
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('welcome-alert');
+            const alertMessage = document.getElementById('alert-message');
+            const icon = alertDiv.querySelector('.alert-icon i');
+            
+            alertMessage.textContent = message;
+            
+            if (type === "success") {
+                icon.className = "fas fa-check-circle";
+                alertDiv.style.borderLeftColor = "green";
+            } else {
+                icon.className = "fas fa-exclamation-circle";
+                alertDiv.style.borderLeftColor = "var(--bordeaux)";
+            }
+            
+            alertDiv.classList.add('show');
+            
+            setTimeout(() => {
+                alertDiv.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Fonction de déconnexion
+        function logout() {
+            if (confirm("Êtes-vous sûr de vouloir vous déconnecter?")) {
+                sessionStorage.removeItem('current_user');
+                document.getElementById('main-site').style.display = 'none';
+                document.getElementById('login-page').style.display = 'flex';
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                showAlert("Vous avez été déconnecté avec succès", "success");
+            }
+        }
+        
+        // Menu mobile
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('show');
+        });
+        
+        // Fermer le menu mobile lorsqu'on clique sur un lien
+        const navLinks = document.querySelectorAll('#nav-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('nav-menu').classList.remove('show');
+            });
+        });
+        
+        // Navigation fluide
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Animations au défilement
+        function initScrollAnimations() {
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            const courseObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            const galleryObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.section').forEach(section => {
+                sectionObserver.observe(section);
+            });
+            
+            document.querySelectorAll('.course-card').forEach(card => {
+                courseObserver.observe(card);
+            });
+            
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                galleryObserver.observe(item);
+            });
+        }
+        
+        // Gestion du formulaire de contact
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showAlert("Votre message a été envoyé avec succès!", "success");
+            this.reset();
+        });
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser la base de données
+            initDatabase();
+            
+            // Vérifier si un utilisateur est déjà connecté
+            const currentUser = JSON.parse(sessionStorage.getItem('current_user'));
+            if (currentUser) {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('main-site').style.display = 'block';
+                initScrollAnimations();
+            }
+        });
+    </script>
+</body>
+</html>

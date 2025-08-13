@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institut Mirembe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #5D5CDE;
+            --secondary-color: #3a3a3a;
+            --accent-color: #ffc107;
+            --text-color: #333;
+            --bg-color: #fff;
+            --footer-bg: #222;
+            --footer-text: #f5f5f5;
+        }
+
+        .dark {
+            --primary-color: #7877FF;
+            --secondary-color: #d1d1d1;
+            --accent-color: #ffd54f;
+            --text-color: #f5f5f5;
+            --bg-color: #181818;
+            --footer-bg: #111;
+            --footer-text: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            background-color: var(--bg-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #4a49c0;
+            border-color: #4a49c0;
+        }
+
+        #loginModal .modal-content, 
+        #registerModal .modal-content {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .hero-section {
+            padding: 100px 0;
+            background-image: linear-gradient(rgba(93, 92, 222, 0.1), rgba(93, 92, 222, 0.05));
+            position: relative;
+        }
+
+        .typed-text {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-img {
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+
+        .hero-img:hover {
+            transform: translateY(-5px);
+        }
+
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section:nth-child(even) {
+            background-color: rgba(93, 92, 222, 0.05);
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin-bottom: 30px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 70px 0 20px;
+        }
+
+        .footer-logo {
+            width: 80px;
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: var(--footer-text);
+            font-size: 1.5rem;
+            margin-right: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-links a {
+            color: var(--footer-text);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .language-selector {
+            position: relative;
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--bg-color);
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1000;
+            min-width: 120px;
+        }
+
+        .language-dropdown.show {
+            display: block;
+        }
+
+        .language-dropdown a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .language-dropdown a:hover {
+            background-color: rgba(93, 92, 222, 0.1);
+        }
+
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Fixed section navigation */
+        .section-nav {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+        }
+
+        .section-nav a {
+            display: block;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: rgba(93, 92, 222, 0.3);
+            margin: 10px 0;
+            transition: all 0.3s;
+        }
+
+        .section-nav a:hover, .section-nav a.active {
+            background-color: var(--primary-color);
+            transform: scale(1.3);
+        }
+
+        /* Loader for page transition */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(93, 92, 222, 0.2);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Animated text */
+        .animated-text-wrapper {
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .animated-text {
+            animation: scrollText 10s linear infinite;
+        }
+
+        @keyframes scrollText {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(0); }
+            25% { transform: translateY(-33.33%); }
+            45% { transform: translateY(-33.33%); }
+            50% { transform: translateY(-66.66%); }
+            70% { transform: translateY(-66.66%); }
+            75% { transform: translateY(0); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Media Queries */
+        @media (max-width: 992px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+            
+            .hero-img {
+                margin-top: 40px;
+            }
+            
+            .section-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .animated-text-wrapper {
+                height: 40px;
+            }
+            
+            footer {
+                text-align: center;
+            }
+            
+            .footer-col {
+                margin-bottom: 30px;
+            }
+            
+            .social-icons {
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader-wrapper">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Fixed Section Navigation -->
+    <div class="section-nav d-none d-lg-block">
+        <a href="#home" class="active" data-section="home"></a>
+        <a href="#about" data-section="about"></a>
+        <a href="#programs" data-section="programs"></a>
+        <a href="#gallery" data-section="gallery"></a>
+        <a href="#team" data-section="team"></a>
+        <a href="#events" data-section="events"></a>
+        <a href="#testimonials" data-section="testimonials"></a>
+        <a href="#admission" data-section="admission"></a>
+        <a href="#facilities" data-section="facilities"></a>
+        <a href="#contact" data-section="contact"></a>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">Connexion</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control form-control-lg" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Mot de passe</label>
+                            <input type="password" class="form-control form-control-lg" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Se souvenir de moi</label>
+                        </div>
+                        <div class="text-end">
+                            <a href="#" class="d-block mb-3">Mot de passe oublié?</a>
+                            <button type="submit" class="btn btn-primary btn-lg">Se connecter</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <p class="m-0">Pas encore membre? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Créer un compte</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="registerModalLabel">Créer un compte</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm" method="post">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">Prénom</label>
+                                <input type="text" class="form-control form-control-lg" id="firstName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Nom</label>
+                                <input type="text" class="form-control form-control-lg" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control form-control-lg" id="registerEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Téléphone</label>
+                            <input type="tel" class="form-control form-control-lg" id="phone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerPassword" class="form-label">Mot de passe</label>
+                            <input type="password" class="form-control form-control-lg" id="registerPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirmer le mot de passe</label>
+                            <input type="password" class="form-control form-control-lg" id="confirmPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">J'accepte les termes et conditions</label>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary btn-lg">S'inscrire</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <p class="m-0">Déjà membre? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Se connecter</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="IMAGE/TOUJOURS.jpg" alt="Institut Mirembe Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">À propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#programs">Programmes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Galerie</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-3">
+                    <div class="input-group">
+                        <input class="form-control form-control-lg" type="search" placeholder="Rechercher..." aria-label="Search">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+                <div class="d-flex align-items-center">
+                    <div class="language-selector me-3">
+                        <button class="btn btn-outline-secondary" id="languageButton">
+                            <i class="fas fa-globe"></i> FR
+                        </button>
+                        <div class="language-dropdown" id="languageDropdown">
+                            <a href="#" data-lang="fr">Français</a>
+                            <a href="#" data-lang="en">English</a>
+                            <a href="#" data-lang="sw">Swahili</a>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="fas fa-sign-in-alt me-1"></i> Connexion
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title fade-in">Bienvenue à l'Institut <span class="typed-text">Mirembe</span></h1>
+                    <div class="animated-text-wrapper mb-4">
+                        <div class="animated-text">
+                            <h3 class="hero-subtitle">Assiduité</h3>
+                            <h3 class="hero-subtitle">Ponctualité</h3>
+                            <h3 class="hero-subtitle">Obéissance</h3>
+                        </div>
+                    </div>
+                    <p class="lead mb-4 fade-in">Une éducation de qualité pour préparer l'avenir de nos enfants et construire une société meilleure.</p>
+                    <div class="d-flex gap-3 fade-in">
+                        <a href="#programs" class="btn btn-primary btn-lg">Nos programmes</a>
+                        <a href="#contact" class="btn btn-outline-secondary btn-lg">Nous contacter</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center fade-in">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNTAwIDMwMCI+CiAgPHN0eWxlPgogICAgLmJ1aWxkaW5nIHsgZmlsbDogIzVENUNERTsgfQogICAgLndpbmRvdyB7IGZpbGw6ICNmZmY7IH0KICAgIC5yb29mIHsgZmlsbDogIzMzMzsgfQogICAgLmRvb3IgeyBmaWxsOiAjNjI0MTE2OyB9CiAgICAuZ3JvdW5kIHsgZmlsbDogIzRjYWY1MDsgfQogICAgLnN1biB7IGZpbGw6ICNmZmM3MDA7IH0KICAgIC50cmVlIHsgZmlsbDogIzJlN2QzMjsgfQogICAgLnRyZWUtdHJ1bmsgeyBmaWxsOiAjNWQzNjFiOyB9CiAgICAuc2t5IHsgZmlsbDogI2U2ZjJmZjsgfQogICAgLnBlb3BsZSB7IGZpbGw6ICMzMzM7IH0KICAgIC5mbGFnIHsgZmlsbDogI2ZmNTc1MjsgfQogICAgLmZsYWctcG9sZSB7IGZpbGw6ICM5ZTlkOWQ7IH0KICAgIC5zaWduIHsgZmlsbDogI2YyZDU0MTsgfQogICAgLnNpZ24tdGV4dCB7IGZvbnQ6IGJvbGQgMTZweCBBcmlhbCwgc2Fucy1zZXJpZjsgZmlsbDogIzAwMDsgfQogIDwvc3R5bGU+CiAgCiAgPCEtLSBTa3kgQmFja2dyb3VuZCAtLT4KICA8cmVjdCBjbGFzcz0ic2t5IiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgLz4KCiAgPCEtLSBTdW4gLS0+CiAgPGNpcmNsZSBjbGFzcz0ic3VuIiBjeD0iNDAwIiBjeT0iNzAiIHI9IjMwIiAvPgogIAogIDwhLS0gR3JvdW5kIC0tPgogIDxyZWN0IGNsYXNzPSJncm91bmQiIHg9IjAiIHk9IjIyMCIgd2lkdGg9IjUwMCIgaGVpZ2h0PSI4MCIgLz4KCiAgPCEtLSBUcmVlcyAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MzAsIDIwMCkiPgogICAgPHJlY3QgY2xhc3M9InRyZWUtdHJ1bmsiIHg9IjEwIiB5PSItMzAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgLz4KICAgIDxlbGxpcHNlIGNsYXNzPSJ0cmVlIiBjeD0iMTUiIGN5PSItNTAiIHJ4PSIyNSIgcnk9IjM1IiAvPgogIDwvZz4KICAgCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAsIDE5MCkiPgogICAgPHJlY3QgY2xhc3M9InRyZWUtdHJ1bmsiIHg9IjEwIiB5PSItMjAiIHdpZHRoPSIxMCIgaGVpZ2h0PSI1MCIgLz4KICAgIDxlbGxpcHNlIGNsYXNzPSJ0cmVlIiBjeD0iMTUiIGN5PSItNDAiIHJ4PSIyNSIgcnk9IjM1IiAvPgogIDwvZz4KCiAgPCEtLSBTY2hvb2wgQnVpbGRpbmcgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwLCA5MCkiPgogICAgPCEtLSBSb29mIC0tPgogICAgPHBvbHlnb24gY2xhc3M9InJvb2YiIHBvaW50cz0iMTAwLDAgMjIwLDAgMjAwLDMwIDgwLDMwIiAvPgogICAgPCEtLSBCdWlsZGluZyAtLT4KICAgIDxyZWN0IGNsYXNzPSJidWlsZGluZyIgeD0iODAiIHk9IjMwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEzMCIgLz4KICAgIAogICAgPCEtLSBXaW5kb3dzIC0tPgogICAgPHJlY3QgY2xhc3M9IndpbmRvdyIgeD0iOTUiIHk9IjUwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjUiIC8+CiAgICA8cmVjdCBjbGFzcz0id2luZG93IiB4PSIxMzAiIHk9IjUwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjUiIC8+CiAgICA8cmVjdCBjbGFzcz0id2luZG93IiB4PSIxNjUiIHk9IjUwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjUiIC8+CiAgICAKICAgIDxyZWN0IGNsYXNzPSJ3aW5kb3ciIHg9Ijk1IiB5PSI5MCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjI1IiAvPgogICAgPHJlY3QgY2xhc3M9IndpbmRvdyIgeD0iMTY1IiB5PSI5MCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjI1IiAvPgogICAgCiAgICA8IS0tIERvb3IgLS0+CiAgICA8cmVjdCBjbGFzcz0iZG9vciIgeD0iMTMwIiB5PSIxMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSI1MCIgLz4KICAgIDxjaXJjbGUgY3g9IjE0MCIgY3k9IjE0MCIgcj0iMyIgZmlsbD0iI2ZmZiIgLz4KICAgIAogICAgPCEtLSBTaWduIC0tPgogICAgPHJlY3QgY2xhc3M9InNpZ24iIHg9IjExMCIgeT0iNzAiIHdpZHRoPSI2MCIgaGVpZ2h0PSIyMCIgLz4KICAgIDx0ZXh0IHg9IjExNSIgeT0iODUiIGNsYXNzPSJzaWduLXRleHQiPk1pcmVtYmU8L3RleHQ+CiAgPC9nPgogIAogIDwhLS0gRmxhZyBQb2xlIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5MCwgOTApIj4KICAgIDxyZWN0IGNsYXNzPSJmbGFnLXBvbGUiIHg9IjAiIHk9IjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjEzMCIgLz4KICAgIDxyZWN0IGNsYXNzPSJmbGFnIiB4PSI1IiB5PSIxMCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiAvPgogIDwvZz4KICAgCiAgPCEtLSBQZW9wbGUgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwLCAyMDApIj4KICAgIDxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSI4IiBjbGFzcz0icGVvcGxlIiAvPgogICAgPHJlY3QgeD0iLTUiIHk9IjgiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxNSIgY2xhc3M9InBlb3BsZSIgLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMjMiIHgyPSItMTAiIHkyPSI0MCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8bGluZSB4MT0iMCIgeTE9IjIzIiB4Mj0iMTAiIHkyPSI0MCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPC9nPgogIAogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwMCwgMjEwKSI+CiAgICA8Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iOCIgY2xhc3M9InBlb3BsZSIgLz4KICAgIDxyZWN0IHg9Ii01IiB5PSI4IiB3aWR0aD0iMTAiIGhlaWdodD0iMTUiIGNsYXNzPSJwZW9wbGUiIC8+CiAgICA8bGluZSB4MT0iMCIgeTE9IjIzIiB4Mj0iLTEwIiB5Mj0iMzUiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogICAgPGxpbmUgeDE9IjAiIHkxPSIyMyIgeDI9IjEwIiB5Mj0iMzUiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDwvZz4KICAgCiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzQwLCAyMDUpIj4KICAgIDxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSI4IiBjbGFzcz0icGVvcGxlIiAvPgogICAgPHJlY3QgeD0iLTUiIHk9IjgiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxNSIgY2xhc3M9InBlb3BsZSIgLz4KICAgIDxsaW5lIHgxPSIwIiB5MT0iMjMiIHgyPSItMTAiIHkyPSIzNyIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgICA8bGluZSB4MT0iMCIgeTE9IjIzIiB4Mj0iMTAiIHkyPSIzNyIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPC9nPgo8L3N2Zz4=" alt="Institut Mirembe Building" class="img-fluid hero-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title fade-in">À propos de nous</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 fade-in">
+                    <h3 class="mb-4">Notre histoire</h3>
+                    <p>L'Institut Mirembe a été fondé avec une vision claire: offrir une éducation de qualité aux jeunes de la région de Magheria. Depuis notre création, nous nous sommes engagés à maintenir les plus hauts standards d'excellence académique.</p>
+                    <p>Notre devise "Assiduité, Ponctualité et Obéissance" reflète les valeurs fondamentales que nous inculquons à nos élèves pour en faire des citoyens responsables et productifs.</p>
+                    <p>Situé dans le village de Muhati en République Démocratique du Congo, notre institut s'efforce d'être un phare de connaissance et de développement pour toute la communauté.</p>
+                </div>
+                <div class="col-md-6 fade-in">
+                    <h3 class="mb-4">Notre mission</h3>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h4 class="card-title"><i class="fas fa-graduation-cap text-primary me-2"></i>Excellence académique</h4>
+                            <p class="card-text">Fournir un environnement d'apprentissage stimulant qui encourage l'excellence académique et le développement personnel.</p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h4 class="card-title"><i class="fas fa-users text-primary me-2"></i>Développement communautaire</h4>
+                            <p class="card-text">Contribuer au développement de la communauté en formant des leaders responsables et engagés.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title"><i class="fas fa-globe text-primary me-2"></i>Vision globale</h4>
+                            <p class="card-text">Préparer nos élèves à réussir dans un monde globalisé tout en restant ancrés dans leurs valeurs culturelles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title fade-in">Nos programmes</h2>
+                <p class="lead fade-in">Découvrez nos programmes éducatifs conçus pour développer le plein potentiel de chaque élève.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="fas fa-child fa-3x text-primary"></i>
+                            </div>
+                            <h4 class="card-title text-center">Maternelle</h4>
+                            <p class="card-text">Notre programme de maternelle offre un environnement sûr et stimulant où les enfants développent leurs compétences sociales et cognitives fondamentales.</p>
+                            <ul class="mt-3">
+                                <li>Éveil et découverte</li>
+                                <li>Développement social</li>
+                                <li>Initiation à la lecture</li>
+                                <li>Activités ludiques et créatives</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 text-center">
+                            <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="fas fa-school fa-3x text-primary"></i>
+                            </div>
+                            <h4 class="card-title text-center">Primaire</h4>
+                            <p class="card-text">Notre programme primaire est conçu pour donner aux élèves une base solide dans toutes les matières fondamentales tout en développant leur curiosité et leur créativité.</p>
+                            <ul class="mt-3">
+                                <li>Français et langues nationales</li>
+                                <li>Mathématiques</li>
+                                <li>Sciences et environnement</li>
+                                <li>Éducation civique et morale</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 text-center">
+                            <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="fas fa-user-graduate fa-3x text-primary"></i>
+                            </div>
+                            <h4 class="card-title text-center">Secondaire</h4>
+                            <p class="card-text">Notre programme secondaire prépare les élèves à l'enseignement supérieur tout en les équipant des compétences nécessaires pour réussir dans la vie professionnelle.</p>
+                            <ul class="mt-3">
+                                <li>Filière scientifique</li>
+                                <li>Filière littéraire</li>
+                                <li>Filière pédagogique</li>
+                                <li>Formation technique et professionnelle</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 text-center">
+                            <a href="#" class="btn btn-outline-primary">En savoir plus</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title fade-in">Galerie</h2>
+                <p class="lead fade-in">Découvrez notre institut en images</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 col-6 fade-in">
+                    <div class="card">
+                        <div class="card-img-top" style="background-color: var(--primary-color); height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-chalkboard-teacher fa-4x text-white"></i>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Nos salles de classe</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-6 fade-in">
+                    <div class="card">
+                        <div class="card-img-top" style="background-color: var(--primary-color); height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-microscope fa-4x text-white"></i>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Laboratoire</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-6 fade-in">
+                    <div class="card">
+                        <div class="card-img-top" style="background-color: var(--primary-color); height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-book fa-4x text-white"></i>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Bibliothèque</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-6 fade-in">
+                    <div class="card">
+                        <div class="card-img-top" style="background-color: var(--primary-color); height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-futbol fa-4x text-white"></i>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Terrain de sport</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-6 fade-in">
+                    <div class="card">
+                        <div class="card-img-top" style="background-color: var(--primary-color); height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-theater-masks fa-4x text-white"></i>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Salle polyvalente</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-6 fade-in">
+                    <div class="card">
+                        <div class="card-img-top" style="background-color: var(--primary-color); height: 200px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-graduation-cap fa-4x text-white"></i>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Cérémonies</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title fade-in">Notre équipe</h2>
+                <p class="lead fade-in">Rencontrez les personnes dévouées qui font de notre institut un lieu d'excellence</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6 fade-in">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 120px; height: 120px; background-color: var(--primary-color); color: white;">
+                                <i class="fas fa-user fa-4x"></i>
+                            </div>
+                            <h4 class="card-title">Pascal Kasando</h4>
+                            <p class="text-muted">Directeur</p>
+                            <p class="card-text">Responsable de la vision et de la direction stratégique de l'institut.</p>
+                            <div class="social-icons d-flex justify-content-center">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="mailto:irkapaka@gmail.com"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 120px; height: 120px; background-color: var(--primary-color); color: white;">
+                                <i class="fas fa-user fa-4x"></i>
+                            </div>
+                            <h4 class="card-title">Marie Kabuo</h4>
+                            <p class="text-muted">Directrice des études</p>
+                            <p class="card-text">Supervise tous les aspects académiques et pédagogiques de l'institut.</p>
+                            <div class="social-icons d-flex justify-content-center">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 120px; height: 120px; background-color: var(--primary-color); color: white;">
+                                <i class="fas fa-user fa-4x"></i>
+                            </div>
+                            <h4 class="card-title">Jean Kambale</h4>
+                            <p class="text-muted">Responsable administratif</p>
+                            <p class="card-text">Gère les opérations quotidiennes et l'administration de l'institut.</p>
+                            <div class="social-icons d-flex justify-content-center">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 120px; height: 120px; background-color: var(--primary-color); color: white;">
+                                <i class="fas fa-user fa-4x"></i>
+                            </div>
+                            <h4 class="card-title">Esther Muhindo</h4>
+                            <p class="text-muted">Conseillère pédagogique</p>
+                            <p class="card-text">Accompagne les élèves dans leur parcours éducatif et leur développement personnel.</p>
+                            <div class="social-icons d-flex justify-content-center">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title fade-in">Événements</h2>
+                <p class="lead fade-in">Restez informé des activités et événements à venir</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary text-white p-3 text-center rounded me-3">
+                                    <div class="h5 mb-0">15</div>
+                                    <div class="small">Sept</div>
+                                </div>
+                                <h4 class="card-title mb-0">Rentrée scolaire</h4>
+                            </div>
+                            <p class="card-text">Début de l'année scolaire 2023-2024. Tous les élèves sont attendus à 7h30 pour la cérémonie d'ouverture.</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <a href="#" class="btn btn-sm btn-outline-primary">Plus d'informations</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary text-white p-3 text-center rounded me-3">
+                                    <div class="h5 mb-0">10</div>
+                                    <div class="small">Oct</div>
+                                </div>
+                                <h4 class="card-title mb-0">Journée portes ouvertes</h4>
+                            </div>
+                            <p class="card-text">Venez découvrir notre institut, rencontrer les enseignants et voir les travaux de nos élèves. Ouvert à tous de 9h à 16h.</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <a href="#" class="btn btn-sm btn-outline-primary">Plus d'informations</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary text-white p-3 text-center rounded me-3">
+                                    <div class="h5 mb-0">25</div>
+                                    <div class="small">Nov</div>
+                                </div>
+                                <h4 class="card-title mb-0">Compétition sportive</h4>
+                            </div>
+                            <p class="card-text">Tournoi inter-écoles de football et volleyball. Venez encourager nos équipes qui représenteront l'Institut Mirembe.</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <a href="#" class="btn btn-sm btn-outline-primary">Plus d'informations</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title fade-in">Témoignages</h2>
+                <p class="lead fade-in">Ce que disent nos élèves et parents</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="mb-3 text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="card-text">"Grâce à l'Institut Mirembe, mon fils a développé non seulement ses compétences académiques, mais aussi sa confiance en lui et son sens des responsabilités. L'équipe pédagogique est exceptionnelle!"</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <div class="rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background-color: var(--primary-color); color: white;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Joseph Paluku</h5>
+                                    <p class="text-muted mb-0">Parent d'élève</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="mb-3 text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="card-text">"J'ai étudié à l'Institut Mirembe pendant 6 ans et cette expérience a changé ma vie. Les enseignants m'ont encouragée à poursuivre mes rêves et aujourd'hui, je suis étudiante en médecine grâce à leur soutien."</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <div class="rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background-color: var(--primary-color); color: white;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Françoise Kahindo</h5>
+                                    <p class="text-muted mb-0">Ancienne élève</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="mb-3 text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p class="card-text">"En tant qu'employeur local, je constate que les diplômés de l'Institut Mirembe se distinguent par leur éthique de travail et leur professionnalisme. Cet établissement contribue réellement au développement de notre région."</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <div class="rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background-color: var(--primary-color); color: white;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Claude Mumbere</h5>
+                                    <p class="text-muted mb-0">Entrepreneur local</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admission Section -->
+    <section id="admission" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title fade-in">Admission</h2>
+                <p class="lead fade-in">Rejoignez notre communauté éducative</p>
+            </div>
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6 fade-in">
+                    <h3 class="mb-4">Procédure d'inscription</h3>
+                    <div class="d-flex mb-4">
+                        <div class="me-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">1</div>
+                        </div>
+                        <div>
+                            <h5>Demande d'information</h5>
+                            <p>Contactez notre secrétariat pour obtenir toutes les informations nécessaires sur nos programmes et nos exigences d'admission.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <div class="me-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">2</div>
+                        </div>
+                        <div>
+                            <h5>Soumission du dossier</h5>
+                            <p>Complétez le formulaire d'inscription et fournissez les documents requis (acte de naissance, relevés de notes, etc.).</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <div class="me-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">3</div>
+                        </div>
+                        <div>
+                            <h5>Test d'admission</h5>
+                            <p>Les candidats doivent passer un test d'évaluation pour déterminer leur niveau académique.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <div class="me-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">4</div>
+                        </div>
+                        <div>
+                            <h5>Entretien</h5>
+                            <p>Un entretien avec l'élève et ses parents permettra de discuter des attentes mutuelles et des objectifs éducatifs.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">5</div>
+                        </div>
+                        <div>
+                            <h5>Confirmation d'inscription</h5>
+                            <p>Après acceptation, vous recevrez une lettre d'admission et les informations sur les frais de scolarité.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">Demande d'information</h3>
+                            <form id="admissionForm">
+                                <div class="mb-3">
+                                    <label for="parentName" class="form-label">Nom du parent/tuteur</label>
+                                    <input type="text" class="form-control form-control-lg" id="parentName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="studentName" class="form-label">Nom de l'élève</label>
+                                    <input type="text" class="form-control form-control-lg" id="studentName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="studentAge" class="form-label">Âge de l'élève</label>
+                                    <input type="number" class="form-control form-control-lg" id="studentAge" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="level" class="form-label">Niveau souhaité</label>
+                                    <select class="form-select form-select-lg" id="level" required>
+                                        <option value="" selected disabled>Sélectionnez un niveau</option>
+                                        <option value="maternelle">Maternelle</option>
+                                        <option value="primaire">Primaire</option>
+                                        <option value="secondaire">Secondaire</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contactEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control form-control-lg" id="contactEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contactPhone" class="form-label">Téléphone</label>
+                                    <input type="tel" class="form-control form-control-lg" id="contactPhone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Questions ou commentaires</label>
+                                    <textarea class="form-control form-control-lg" id="message" rows="3"></textarea>
+                                </div>
+                                <div class="text-end">
+                                    <button type="submit" class="btn btn-primary btn-lg">Envoyer la demande</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title fade-in">Nos installations</h2>
+                <p class="lead fade-in">Découvrez les infrastructures modernes qui facilitent l'apprentissage</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-chalkboard fa-3x text-primary"></i>
+                            </div>
+                            <h4>Salles de classe</h4>
+                            <p>Des salles spacieuses, bien éclairées et équipées pour un apprentissage optimal.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-desktop fa-3x text-primary"></i>
+                            </div>
+                            <h4>Salle informatique</h4>
+                            <p>Un laboratoire informatique moderne pour initier nos élèves aux technologies numériques.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-flask fa-3x text-primary"></i>
+                            </div>
+                            <h4>Laboratoire scientifique</h4>
+                            <p>Un espace dédié aux expériences et à la découverte scientifique.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-book-open fa-3x text-primary"></i>
+                            </div>
+                            <h4>Bibliothèque</h4>
+                            <p>Une bibliothèque riche en ressources pour encourager la lecture et la recherche.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-utensils fa-3x text-primary"></i>
+                            </div>
+                            <h4>Cantine</h4>
+                            <p>Un espace de restauration proposant des repas équilibrés et nutritifs.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-running fa-3x text-primary"></i>
+                            </div>
+                            <h4>Installations sportives</h4>
+                            <p>Des terrains de sport pour favoriser l'activité physique et l'esprit d'équipe.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title fade-in">Contactez-nous</h2>
+                <p class="lead fade-in">Nous sommes là pour répondre à toutes vos questions</p>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-6 fade-in">
+                    <h3 class="mb-4">Informations de contact</h3>
+                    <div class="d-flex mb-4">
+                        <div class="me-3 text-primary">
+                            <i class="fas fa-map-marker-alt fa-2x"></i>
+                        </div>
+                        <div>
+                            <h5>Adresse</h5>
+                            <p>Village Muhati, Localité Magherie, Groupement Buyora<br>Chefferie Baswagha, Territoire de Lubero<br>Nord-Kivu, République Démocratique du Congo</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <div class="me-3 text-primary">
+                            <i class="fas fa-phone fa-2x"></i>
+                        </div>
+                        <div>
+                            <h5>Téléphone</h5>
+                            <p>+243 XXXXXXXXX</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <div class="me-3 text-primary">
+                            <i class="fas fa-envelope fa-2x"></i>
+                        </div>
+                        <div>
+                            <h5>Email</h5>
+                            <p>irkapaka@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <div class="me-3 text-primary">
+                            <i class="fas fa-clock fa-2x"></i>
+                        </div>
+                        <div>
+                            <h5>Heures d'ouverture</h5>
+                            <p>Lundi - Vendredi: 7h30 - 16h00<br>Samedi: 8h00 - 12h00<br>Dimanche: Fermé</p>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <h4>Retrouvez-nous sur les réseaux sociaux</h4>
+                        <div class="social-icons d-flex mt-3">
+                            <a href="#" class="me-3"><i class="fab fa-facebook-f fa-2x"></i></a>
+                            <a href="#" class="me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                            <a href="#" class="me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                            <a href="#" class="me-3"><i class="fab fa-youtube fa-2x"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">Envoyez-nous un message</h3>
+                            <form id="contactForm">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Nom complet</label>
+                                    <input type="text" class="form-control form-control-lg" id="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control form-control-lg" id="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Sujet</label>
+                                    <input type="text" class="form-control form-control-lg" id="subject" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contactMessage" class="form-label">Message</label>
+                                    <textarea class="form-control form-control-lg" id="contactMessage" rows="5" required></textarea>
+                                </div>
+                                <div class="text-end">
+                                    <button type="submit" class="btn btn-primary btn-lg">Envoyer le message</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">Notre localisation</h3>
+                            <div class="ratio ratio-16x9">
+                                <iframe src="https://maps.google.com/maps?q=butembo%20magheria&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCAyMDAgNTAiPgogIDxzdHlsZT4KICAgIC5sb2dvLXRleHQgeyBmb250OiBib2xkIDI0cHggQXJpYWwsIHNhbnMtc2VyaWY7IGZpbGw6ICNmZmZmZmY7IH0KICAgIC5sb2dvLXN1YnRleHQgeyBmb250OiAxMnB4IEFyaWFsLCBzYW5zLXNlcmlmOyBmaWxsOiAjZmZmZmZmOyB9CiAgICAubG9nby1pY29uIHsgZmlsbDogIzVENUNERTsgfQogIDwvc3R5bGU+CiAgPHJlY3QgY2xhc3M9ImxvZ28taWNvbiIgeD0iNSIgeT0iMTAiIHdpZHRoPSI0MCIgaGVpZ2h0PSIzMCIgcng9IjUiIC8+CiAgPHBhdGggY2xhc3M9ImxvZ28taWNvbiIgZD0iTTEwLDE1IEwxNSwzNSBMMjUsMjAgTDM1LDM1IEw0MCwxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIzIiAvPgogIDx0ZXh0IHg9IjUwIiB5PSIzMCIgY2xhc3M9ImxvZ28tdGV4dCI+TWlyZW1iZTwvdGV4dD4KICA8dGV4dCB4PSI1MCIgeT0iNDIiIGNsYXNzPSJsb2dvLXN1YnRleHQiPkluc3RpdHV0PC90ZXh0Pgo8L3N2Zz4=" alt="Institut Mirembe Logo" class="footer-logo">
+                    <p>L'Institut Mirembe est un établissement d'enseignement dédié à l'excellence académique et au développement intégral des élèves. Notre devise "Assiduité, Ponctualité et Obéissance" guide notre mission éducative.</p>
+                    <div class="social-icons d-flex mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="mb-4">Liens rapides</h4>
+                    <div class="footer-links">
+                        <a href="#home">Accueil</a>
+                        <a href="#about">À propos</a>
+                        <a href="#programs">Programmes</a>
+                        <a href="#gallery">Galerie</a>
+                        <a href="#team">Notre équipe</a>
+                        <a href="#events">Événements</a>
+                        <a href="#testimonials">Témoignages</a>
+                        <a href="#admission">Admission</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h4 class="mb-4">Newsletter</h4>
+                    <p>Abonnez-vous à notre newsletter pour recevoir les dernières nouvelles et mises à jour.</p>
+                    <form id="newsletterForm" class="mt-3">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control form-control-lg" placeholder="Votre email" required>
+                            <button class="btn btn-primary" type="submit">S'abonner</button>
+                        </div>
+                    </form>
+                    <h4 class="mt-4 mb-3">Contact</h4>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Village Muhati, Magheria</p>
+                    <p><i class="fas fa-phone me-2"></i> +243 XXXXXXXXX</p>
+                    <p><i class="fas fa-envelope me-2"></i> irkapaka@gmail.com</p>
+                </div>
+            </div>
+            <div class="text-center copyright">
+                <p>&copy; 2023 Institut Mirembe. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script>
+        // Dark Mode Detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Wait for page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Remove loader after page load
+            setTimeout(() => {
+                const loader = document.querySelector('.loader-wrapper');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 1000);
+            }, 1500);
+
+            // Language dropdown
+            const languageButton = document.getElementById('languageButton');
+            const languageDropdown = document.getElementById('languageDropdown');
+            
+            languageButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                languageDropdown.classList.toggle('show');
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!languageButton.contains(e.target) && !languageDropdown.contains(e.target)) {
+                    languageDropdown.classList.remove('show');
+                }
+            });
+            
+            // Language selection
+            const languageLinks = document.querySelectorAll('.language-dropdown a');
+            languageLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const lang = e.target.getAttribute('data-lang');
+                    
+                    // Simulating language change
+                    languageButton.innerHTML = `<i class="fas fa-globe"></i> ${lang.toUpperCase()}`;
+                    languageDropdown.classList.remove('show');
+                    
+                    // Display toast notification
+                    const toast = document.createElement('div');
+                    toast.style.position = 'fixed';
+                    toast.style.bottom = '20px';
+                    toast.style.right = '20px';
+                    toast.style.backgroundColor = 'var(--primary-color)';
+                    toast.style.color = 'white';
+                    toast.style.padding = '10px 20px';
+                    toast.style.borderRadius = '5px';
+                    toast.style.zIndex = '9999';
+                    toast.textContent = `Langue changée en ${lang === 'fr' ? 'Français' : lang === 'en' ? 'Anglais' : 'Swahili'}`;
+                    
+                    document.body.appendChild(toast);
+                    
+                    setTimeout(() => {
+                        toast.style.opacity = '0';
+                        toast.style.transition = 'opacity 0.5s';
+                        setTimeout(() => {
+                            document.body.removeChild(toast);
+                        }, 500);
+                    }, 3000);
+                });
+            });
+            
+            // Scroll animations
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = () => {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementBottom = element.getBoundingClientRect().bottom;
+                    const isVisible = (elementTop < window.innerHeight - 100) && (elementBottom > 0);
+                    
+                    if (isVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Initial check
+            fadeInOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Section navigation
+            const sectionNav = document.querySelector('.section-nav');
+            const sectionLinks = document.querySelectorAll('.section-nav a');
+            const sections = document.querySelectorAll('section');
+            
+            const activateNavLink = () => {
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= (sectionTop - 300)) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                sectionLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                    }
+                });
+            };
+            
+            // Initial check
+            activateNavLink();
+            
+            // Check on scroll
+            window.addEventListener('scroll', activateNavLink);
+            
+            // Form submissions
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Simulate form submission
+                    const submitButton = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitButton.textContent;
+                    
+                    submitButton.disabled = true;
+                    submitButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Envoi...';
+                    
+                    setTimeout(() => {
+                        submitButton.disabled = false;
+                        submitButton.textContent = originalText;
+                        
+                        // Show success message
+                        const successAlert = document.createElement('div');
+                        successAlert.className = 'alert alert-success mt-3';
+                        successAlert.textContent = 'Votre message a été envoyé avec succès!';
+                        
+                        contactForm.appendChild(successAlert);
+                        
+                        // Reset form
+                        contactForm.reset();
+                        
+                        // Remove success message after a delay
+                        setTimeout(() => {
+                            successAlert.remove();
+                        }, 5000);
+                    }, 2000);
+                });
+            }
+            
+            const admissionForm = document.getElementById('admissionForm');
+            if (admissionForm) {
+                admissionForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Simulate form submission
+                    const submitButton = admissionForm.querySelector('button[type="submit"]');
+                    const originalText = submitButton.textContent;
+                    
+                    submitButton.disabled = true;
+                    submitButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Envoi...';
+                    
+                    setTimeout(() => {
+                        submitButton.disabled = false;
+                        submitButton.textContent = originalText;
+                        
+                        // Show success message
+                        const successAlert = document.createElement('div');
+                        successAlert.className = 'alert alert-success mt-3';
+                        successAlert.textContent = 'Votre demande a été envoyée avec succès! Nous vous contacterons bientôt.';
+                        
+                        admissionForm.appendChild(successAlert);
+                        
+                        // Reset form
+                        admissionForm.reset();
+                        
+                        // Remove success message after a delay
+                        setTimeout(() => {
+                            successAlert.remove();
+                        }, 5000);
+                    }, 2000);
+                });
+            }
+            
+            const newsletterForm = document.getElementById('newsletterForm');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Simulate form submission
+                    const submitButton = newsletterForm.querySelector('button[type="submit"]');
+                    const originalText = submitButton.textContent;
+                    
+                    submitButton.disabled = true;
+                    submitButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>';
+                    
+                    setTimeout(() => {
+                        submitButton.disabled = false;
+                        submitButton.textContent = originalText;
+                        
+                        // Show success message
+                        const successAlert = document.createElement('div');
+                        successAlert.className = 'alert alert-success mt-3';
+                        successAlert.textContent = 'Vous êtes maintenant abonné à notre newsletter!';
+                        
+                        newsletterForm.appendChild(successAlert);
+                        
+                        // Reset form
+                        newsletterForm.reset();
+                        
+                        // Remove success message after a delay
+                        setTimeout(() => {
+                            successAlert.remove();
+                        }, 5000);
+                    }, 2000);
+                });
+            }
+            
+            // Login form
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Simulate login
+                    const submitButton = loginForm.querySelector('button[type="submit"]');
+                    const originalText = submitButton.textContent;
+                    
+                    submitButton.disabled = true;
+                    submitButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Connexion...';
+                    
+                    setTimeout(() => {
+                        // Close modal
+                        const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                        loginModal.hide();
+                        
+                        // Reset form and button
+                        submitButton.disabled = false;
+                        submitButton.textContent = originalText;
+                        loginForm.reset();
+                        
+                        // Show welcome message
+                        const toast = document.createElement('div');
+                        toast.style.position = 'fixed';
+                        toast.style.bottom = '20px';
+                        toast.style.right = '20px';
+                        toast.style.backgroundColor = 'var(--primary-color)';
+                        toast.style.color = 'white';
+                        toast.style.padding = '10px 20px';
+                        toast.style.borderRadius = '5px';
+                        toast.style.zIndex = '9999';
+                        toast.textContent = `Bienvenue à l'Institut Mirembe!`;
+                        
+                        document.body.appendChild(toast);
+                        
+                        setTimeout(() => {
+                            toast.style.opacity = '0';
+                            toast.style.transition = 'opacity 0.5s';
+                            setTimeout(() => {
+                                document.body.removeChild(toast);
+                            }, 500);
+                        }, 3000);
+                    }, 2000);
+                });
+            }
+            
+            // Register form
+            const registerForm = document.getElementById('registerForm');
+            if (registerForm) {
+                registerForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Simulate registration
+                    const submitButton = registerForm.querySelector('button[type="submit"]');
+                    const originalText = submitButton.textContent;
+                    
+                    submitButton.disabled = true;
+                    submitButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Création du compte...';
+                    
+                    setTimeout(() => {
+                        // Close modal
+                        const registerModal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+                        registerModal.hide();
+                        
+                        // Reset form and button
+                        submitButton.disabled = false;
+                        submitButton.textContent = originalText;
+                        registerForm.reset();
+                        
+                        // Show success message
+                        const toast = document.createElement('div');
+                        toast.style.position = 'fixed';
+                        toast.style.bottom = '20px';
+                        toast.style.right = '20px';
+                        toast.style.backgroundColor = 'var(--primary-color)';
+                        toast.style.color = 'white';
+                        toast.style.padding = '10px 20px';
+                        toast.style.borderRadius = '5px';
+                        toast.style.zIndex = '9999';
+                        toast.textContent = `Compte créé avec succès! Vous pouvez maintenant vous connecter.`;
+                        
+                        document.body.appendChild(toast);
+                        
+                        setTimeout(() => {
+                            toast.style.opacity = '0';
+                            toast.style.transition = 'opacity 0.5s';
+                            setTimeout(() => {
+                                document.body.removeChild(toast);
+                            }, 500);
+                            
+                            // Open login modal after registration
+                            const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+                            loginModal.show();
+                        }, 3000);
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
